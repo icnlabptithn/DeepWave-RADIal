@@ -1,0 +1,12 @@
+{
+  "n": 60,
+  "seed": 42026,
+  "max_pair_trials_per_frame": 8,
+  "min_direct_chord_blocked_fraction": 0.08,
+  "min_excess_detour_ratio": 0.08,
+  "min_near_obstacle_fraction": 0.30,
+  "near_obstacle_distance_m": 1.60,
+  "min_gt_vehicle_start_goal_separation_m": 10.0,
+  "exclude_primary_frame_ids": true,
+  "max_per_sequence": null
+}

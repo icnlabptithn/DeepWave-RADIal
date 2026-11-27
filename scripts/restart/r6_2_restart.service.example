@@ -1,0 +1,16 @@
+# Template only. Edit /PATH and /DATA; install under ~/.config/systemd/user/ if desired.
+[Unit]
+Description=RADIal R6.2 resume factorial comparison after reboot
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+Environment=R62_DATA_ROOT=/DATA/results
+WorkingDirectory=/PATH/TO/DeepWave-RADIal
+ExecStart=/bin/bash /PATH/TO/DeepWave-RADIal/scripts/restart/run_r6_2_restart_linux.sh
+Restart=on-failure
+RestartSec=90
+
+[Install]
+WantedBy=default.target

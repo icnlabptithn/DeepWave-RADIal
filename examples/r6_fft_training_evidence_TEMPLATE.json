@@ -1,0 +1,7 @@
+{
+  "checkpoint_sha256": "REPLACE_WITH_SHA256_OF_CHECKPOINT",
+  "config_sha256": "REPLACE_WITH_SHA256_OF_CONFIG",
+  "train_manifest_sha256": "REPLACE_WITH_SHA256_OF_FFT_TRAIN_IDS_CSV",
+  "val_manifest_sha256": "REPLACE_WITH_SHA256_OF_FFT_VAL_IDS_CSV",
+  "explanation": "Must originate from real recorded training history; do not manufacture manifests for a released checkpoint."
+}

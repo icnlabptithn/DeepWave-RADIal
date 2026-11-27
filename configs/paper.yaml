@@ -1,0 +1,75 @@
+# Extracted from five-page manuscript unless explicitly marked as an assumption.
+seed: 0
+geometry:
+  r_max: 103.0
+  theta_total_deg: 89.6
+  x_min: 0.0
+  x_max: 40.0
+  y_min: -20.0
+  y_max: 20.0
+  resolution: 0.2
+# Source radar preprocessing / architecture NOT documented in PDF. CHECK before final submission.
+data:
+  height: 256
+  width: 224
+  input_channels: null      # detected from RADIal ready-to-use radar_FFT, not guessed
+  radar_layout: chw         # EXPLICIT choice: chw or hwc
+  radar_key: radar
+  label_key: label
+  label_semantics: free_space
+  radar_preprocessing: none # none or log1p_abs; must match source pipeline
+model:
+  name: deepwave_unet_small
+  base_channels: 32         # original DeepWave source default; not explicitly stated in PDF
+train:
+  epochs: 100                # max-epoch cap; paper stopped at epoch 24, best was 9
+  batch_size: 8
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 15              # DeepWave original default; paper only reports early stop at epoch 24
+  near_rows: 124           # first 124 polar rows = approximately 0-50m
+  checkpoint_every_batches: 20
+  deterministic: true
+planner:
+  threshold: 0.5
+  out_of_fov_occ: 1.0
+  projection: bilinear
+  connectivity: 4
+  alpha: 1.0
+  beta: 1.0
+  lambda_risk: 1.0
+  density_window: 5
+  v0_mps: 10.0
+  gt_collision_threshold: 0.5
+  endpoint_mode: gt
+ablations:
+  thresholds: [0.3, 0.4, 0.5, 0.6]
+  lambdas: [0.0, 1.0, 2.0, 3.0, 4.0]
+  assumed_speed_sweep_mps: [5.0, 10.0, 15.0, 20.0]
+  inflation_radius_m: 1.0 # assumed navigation baseline, not in original manuscript
+
+# The original DeepWave code selected difficult=False for training, while
+# the manuscript states sequence split; this choice is logged and auditable.
+deepwave:
+  train_easy_only: true
+  val_easy_only: true
+  model_dropout: 0.0
+  strict_frame_shape: true
+  loss: bce
+  optimizer: Adam
+  sequence_split: official_deepwave_lists
+
+# R3 NEW controlled benchmark design (not asserted in the original 2026 paper).
+# The GT annotation is used only to qualify diagnostics endpoints; this is
+# oracle-assisted sampling and not a deployable endpoint-selection strategy.
+episode_generation:
+  start_x_m: [7.0, 18.0]
+  goal_x_m: [20.0, 37.0]
+  start_abs_y_max_m: 10.0
+  goal_abs_y_max_m: 12.0
+  min_start_goal_distance_m: 10.0
+  max_start_proposals: 150
+  vehicle_length_m: 4.5
+  vehicle_width_m: 1.8
+  footprint_margin_m: 0.0
+  balance_by_sequence: true

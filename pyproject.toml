@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepwave-radial"
+version = "0.6.2"
+description = "Radar free-space U-Net (RADIal) with polar-to-Cartesian projection, risk-aware and vehicle-aware planning, and reviewer audits"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["radial_tiv*", "radial_edge_nav*"]

@@ -1,0 +1,2 @@
+pair_id,sequence_id,t_prev_s,t_now_s,stale_p_cart_path,updated_p_cart_path,current_gt_cart_path,start_x_m,start_y_m,goal_x_m,goal_y_m,registration_rms_m,registration_method
+pair_001,sequence_XXX,0,0.04,/absolute/registered_previous_prediction.npy,/absolute/registered_current_prediction.npy,/absolute/registered_current_gt.npy,2,0,35,0,0.10,odometry_or_explicit_map_registration

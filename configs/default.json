@@ -1,0 +1,77 @@
+{
+  "seed": 0,
+  "num_workers": 2,
+  "train": {
+    "batch_size": 8,
+    "epochs": 100,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "early_stopping_patience": 15,
+    "early_stopping_metric": "iou_free_0_50m",
+    "checkpoint_every_batches": 20
+  },
+  "val": {
+    "batch_size": 8
+  },
+  "test": {
+    "batch_size": 8
+  },
+  "loss": {
+    "type": "bce",
+    "bce_weight": 1.0,
+    "dice_weight": 0.0,
+    "pos_weight": {
+      "mode": "fixed",
+      "value": 1.0
+    }
+  },
+  "eval": {
+    "thr_free": 0.5,
+    "near_range_m": 50.0
+  },
+  "planner": {
+    "thr_occ": 0.5,
+    "lambda_risk": 1.0,
+    "density_radius": 2,
+    "speed_mps": 10.0,
+    "gamma_unc": 0.0,
+    "start_xy_m": [
+      2.0,
+      0.0
+    ],
+    "goal_xy_m": [
+      45.0,
+      0.0
+    ],
+    "start_relocate_max_r": 40,
+    "goal_relocate_max_r": 60,
+    "connectivity": 4
+  },
+  "split_mode": "sequence",
+  "radial_geom": {
+    "H": 256,
+    "W": 224,
+    "r_max_m": 103.0,
+    "fov_deg": 89.6,
+    "theta_center_deg": 0.0
+  },
+  "cart_geom": {
+    "x_limits_m": [
+      0.0,
+      40.0
+    ],
+    "y_limits_m": [
+      -20.0,
+      20.0
+    ],
+    "resolution_m": 0.2,
+    "outside_value": 1.0
+  },
+  "model": {
+    "base": 32,
+    "dropout_p": 0.0
+  },
+  "uncertainty": {
+    "mc_samples": 8
+  }
+}

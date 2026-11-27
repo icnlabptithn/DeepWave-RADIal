@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Data, model weights and experiment outputs (never committed)
+/RADIal/
+/data/
+/dataset/
+/runs/
+/results/
+/outputs/
+*.pt
+*.pth
+*.npz
+*.npy
+
+# Archives and documents
+*.zip
+*.pdf
+*.docx

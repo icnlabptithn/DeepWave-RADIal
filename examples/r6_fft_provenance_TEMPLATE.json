@@ -1,0 +1,12 @@
+{
+  "repository_commit": "REPLACE_WITH_CONCRETE_GIT_COMMIT",
+  "checkpoint_path": "/ABS/PATH/FFT_RadNet_trained_checkpoint.pth",
+  "config_path": "/ABS/PATH/fftradnet_config.json",
+  "train_ids_path": "/ABS/PATH/fft_training_frame_ids.csv",
+  "val_ids_path": "/ABS/PATH/fft_validation_frame_ids.csv",
+  "checkpoint_training_evidence": "/ABS/PATH/fft_training_evidence.json",
+  "output_semantics": "sigmoid_free_probability",
+  "input_preprocessing_description": "DESCRIBE_REAL_AND_IMAG_CHANNELS_AND_NORMALIZATION_ACTUALLY_USED",
+  "label_transform_description": "DESCRIBE_CROP_RESIZE_AND_MASK_USED_FOR_EXPORT",
+  "model_task": "multi-task FFT-RadNet (detection plus segmentation)"
+}

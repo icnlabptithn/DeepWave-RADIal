@@ -1,0 +1,111 @@
+{
+  "protocol_id": "R5_boundary_exposure_exploratory_fixed_20261127",
+  "interpretation": "R4 follow-up exploratory diagnostic, NOT independent test, no measured vehicle-safety claim",
+  "boundary_selection": {
+    "n": 60,
+    "selection_seed": 52026,
+    "max_pair_trials_per_frame": 8,
+    "near_obstacle_distance_m": 1.6,
+    "min_near_fraction": 0.3,
+    "excludes_r3_primary_frames": true
+  },
+  "lattice": {
+    "primitive_length_m": 0.6,
+    "collision_step_m": 0.1,
+    "xy_bin_m": 0.4,
+    "heading_bins": 32,
+    "max_expansions": 6000,
+    "goal_tolerance_m": 0.8,
+    "steer_penalty": 0.02,
+    "allow_reverse": false
+  },
+  "car": {
+    "length_m": 4.5,
+    "width_m": 1.8,
+    "wheelbase_m": 2.7,
+    "max_steer_deg": 30.0,
+    "lookahead_m": 3.5,
+    "tracking_speed_mps": 3.0,
+    "goal_tolerance_m": 0.5,
+    "dt_s": 0.05,
+    "max_duration_s": 45.0,
+    "max_tracking_error_m": 1.5
+  },
+  "methods": [
+    {
+      "id": "bilinear_astar_vehicle",
+      "projection": "bilinear",
+      "policy": "uniform",
+      "extra_margin_m": 0.0
+    },
+    {
+      "id": "bilinear_occ_vehicle",
+      "projection": "bilinear",
+      "policy": "pointwise",
+      "extra_margin_m": 0.0
+    },
+    {
+      "id": "bilinear_density_vehicle",
+      "projection": "bilinear",
+      "policy": "density",
+      "extra_margin_m": 0.0
+    },
+    {
+      "id": "nearest_occ_vehicle",
+      "projection": "nearest",
+      "policy": "pointwise",
+      "extra_margin_m": 0.0
+    },
+    {
+      "id": "max_overlap_occ_vehicle",
+      "projection": "max_overlap_bound",
+      "policy": "pointwise",
+      "extra_margin_m": 0.0
+    },
+    {
+      "id": "bilinear_clearance_vehicle",
+      "projection": "bilinear",
+      "policy": "clearance",
+      "extra_margin_m": 0.0
+    },
+    {
+      "id": "bilinear_margin_020_vehicle",
+      "projection": "bilinear",
+      "policy": "pointwise",
+      "extra_margin_m": 0.2
+    },
+    {
+      "id": "bilinear_margin_040_vehicle",
+      "projection": "bilinear",
+      "policy": "pointwise",
+      "extra_margin_m": 0.4
+    },
+    {
+      "id": "bilinear_margin_060_vehicle",
+      "projection": "bilinear",
+      "policy": "pointwise",
+      "extra_margin_m": 0.6
+    },
+    {
+      "id": "bilinear_tau_030_vehicle",
+      "projection": "bilinear",
+      "policy": "pointwise",
+      "extra_margin_m": 0.0,
+      "threshold": 0.3
+    },
+    {
+      "id": "bilinear_tau_060_vehicle",
+      "projection": "bilinear",
+      "policy": "pointwise",
+      "extra_margin_m": 0.0,
+      "threshold": 0.6
+    }
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 52027,
+  "lambda_risk": 1.0,
+  "out_of_coverage": "occupied",
+  "occupancy_threshold": 0.5,
+  "assumed_risk_speed_mps": 10.0,
+  "trace_first_n": 2
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Restartable RADIal R3 shared-episode benchmark
+After=local-fs.target
+RequiresMountsFor=/data
+
+[Service]
+Type=simple
+User=REPLACE_WITH_LINUX_USERNAME
+WorkingDirectory=/PATH/TO/DeepWave-RADIal
+Environment=PROJECT_DIR=/PATH/TO/DeepWave-RADIal
+Environment=MULTISEED_ROOT=/data/RADIal_results/multiseed
+Environment=RESULT_ROOT=/data/RADIal_results/R3_fixed_300
+ExecStart=/usr/bin/bash /PATH/TO/DeepWave-RADIal/scripts/restart/run_r3_restart_linux.sh
+Restart=on-failure
+RestartSec=20
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

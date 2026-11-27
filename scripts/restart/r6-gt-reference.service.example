@@ -1,0 +1,20 @@
+[Unit]
+Description=RADIal R6 GT vehicle-aware reference (resume on boot)
+After=local-fs.target
+RequiresMountsFor=/DATA
+[Service]
+Type=simple
+User=REPLACE_USER
+Environment="R6_PROJECT=/PATH/TO/DeepWave-RADIal"
+Environment="R6_SEEDS=/DATA/results/multiseed"
+Environment="R6_PRIMARY=/DATA/results/R3_fixed_300_fix1/episodes.csv"
+Environment="R6_R5_RESULTS=/DATA/results/R5_vehicle_boundary_v1"
+Environment="R6_GT_OUT=/DATA/results/R6_GT_lattice_v1"
+Environment="R6_PYTHON=/ABS/PATH/venv/bin/python"
+ExecStart=/bin/bash /PATH/TO/DeepWave-RADIal/scripts/restart/run_r6_gt_restart_linux.sh
+Restart=on-failure
+RestartSec=30
+StandardOutput=append:/DATA/results/r6_gt_restart.log
+StandardError=append:/DATA/results/r6_gt_restart.log
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+# USER systemd example (Linux). Replace all ABS paths and enable linger if required.
+# cp scripts/deepwave-tiv.service.example ~/.config/systemd/user/deepwave-tiv.service
+# systemctl --user daemon-reload && systemctl --user enable --now deepwave-tiv.service
+[Unit]
+Description=DeepWave RADIal T-IV paper reproducible experiments
+After=local-fs.target
+[Service]
+Type=simple
+Environment=PROJECT_DIR=/PATH/TO/DeepWave-RADIal
+Environment=DATA_ROOT=/ABS/PATH/RADIal/RADIal
+Environment=RUN_DIR=/ABS/PATH/runs/paper01
+Environment=DEVICE=cuda
+Environment=ASSUMED_SPEED=10
+WorkingDirectory=/PATH/TO/DeepWave-RADIal
+ExecStart=/usr/bin/bash /PATH/TO/DeepWave-RADIal/scripts/restart/run_restart_linux.sh
+Restart=on-failure
+RestartSec=60
+[Install]
+WantedBy=default.target

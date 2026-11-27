@@ -1,0 +1,15 @@
+[Unit]
+Description=RADIal R5 resumable vehicle-aware interface evaluation
+After=local-fs.target
+
+[Service]
+Type=simple
+User=REPLACE_USERNAME
+WorkingDirectory=/PATH/TO/DeepWave-RADIal
+EnvironmentFile=/ABSOLUTE/PATH/TO/r5.env
+ExecStart=/bin/bash /PATH/TO/DeepWave-RADIal/scripts/restart/run_r5_restart_linux.sh
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
