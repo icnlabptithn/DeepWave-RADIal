@@ -33,7 +33,7 @@ static-scene diagnostics, not evidence of on-road safety.
 deepwave_revision.py       Main CLI: index/split, training, prediction, episodes, benchmark, map metrics, calibration, plots, audit
 radial_edge_nav/           Original DeepWave components: RADIalReady loader, UNetSmall, splits, polar-to-Cartesian, A*, risk
 radial_tiv/                Revision engine: training, prediction, geometry, planning, benchmarks, vehicle audits, lattice planner
-scripts/                   Stage scripts (R3–R6.2 below), multi-seed driver, FFT-RadNet import/gate
+scripts/                   Stage scripts (R3–R7 below), multi-seed driver, FFT-RadNet import/gate
 scripts/restart/           Optional systemd / Task Scheduler wrappers for automatic resume after a reboot (edit paths first)
 configs/                   paper.yaml (single source of truth), r4_hard.json, r5_vehicle.json, legacy/default JSON
 baselines/fftradnet/       FFT-RadNet free-space export and timing scripts (need the external FFTRadNet code and checkpoint)
@@ -179,6 +179,42 @@ python scripts/r6_2_validate_outputs.py --out-root $OUT/R6_2_full_300_v1 --requi
 
 Factors: heading bins (32 / 64) × blocked map (GT / predicted) × search cost (uniform / predicted occupancy). The 32-bin cells are
 replayed against the R5 and R6 outputs and the run stops if they disagree.
+
+### Stage R7 — reviewer extensions
+
+```bash
+# Paired path lengths and completion outcomes from the R6.2 outputs
+python -u scripts/r7_paired_path_analysis.py --r6-2-results $OUT/R6_2_full_300_v1 \
+    --primary-episodes $OUT/R3_fixed_300/episodes.csv --out-root $OUT/R7_path_lengths_v1 --bootstrap-draws 2000
+
+# Cell-level map errors around the start, goal and returned path (replays and verifies one R6.2 arm)
+python -u scripts/r7_spatial_error_audit.py --primary-episodes $OUT/R3_fixed_300/episodes.csv --multi-seed-root $OUT/multiseed \
+    --r6-2-results $OUT/R6_2_full_300_v1 --config $CFG --r5-settings configs/r5_vehicle.json \
+    --heading-bins 32 --cost pred_occ --out-root $OUT/R7_spatial_32_occ          # use a new directory for --heading-bins 64
+
+# Latency on the machine that runs the command (label the hardware honestly)
+python -u scripts/r7_edge_latency.py --primary-episodes $OUT/R3_fixed_300/episodes.csv \
+    --prediction-dir $OUT/multiseed/seed_0000/predictions --hardware-label "DEVICE NAME" \
+    --out-root $OUT/R7_latency_cached --warmup 3 --repeats 3                    # cached probabilities -> plan
+python -u scripts/r7_edge_latency.py --primary-episodes $OUT/R3_fixed_300/episodes.csv \
+    --prediction-dir $OUT/multiseed/seed_0000/predictions --checkpoint $OUT/multiseed/seed_0000/checkpoints/best.pt \
+    --data-root $DATA --device cuda:0 --hardware-label "DEVICE NAME" \
+    --out-root $OUT/R7_latency_inference --warmup 5 --repeats 5                 # raw FFT -> U-Net -> plan
+
+# Sample-ID lists for training FFT-RadNet externally under the same split
+python -u scripts/r7_fft_matched_splits.py --source-audit-dir $OUT/R6_source_audit_v2 --out-root $OUT/R7_fft_split_ids
+```
+
+- Path lengths are compared only when both arms return a path; one-sided successes and joint failures are reported separately. Because
+  the goal tolerance is 0.8 m, the normalised length (path length / start–goal distance) can be below 1.
+- `r7_edge_latency.py` synchronises CUDA, checks the checkpoint output against the same-seed cache and reports mean, median, p95, p99 and
+  max per stage. It does not measure sensor acquisition, communication, actuation, power or thermal behaviour; a workstation measurement is
+  not an embedded edge measurement.
+- `r7_fft_matched_report.py` analyses an FFT-RadNet comparison only after `r6_fftradnet_gate.py` has passed; see
+  `examples/r7/FFT_READINESS.md`. Exporting split IDs does not establish how an existing FFT-RadNet checkpoint was trained.
+- `r7_temporal_registered_replay.py` performs time-indexed shadow re-planning (previous map rigidly warped to the current frame) and needs
+  externally measured timestamps and registered radar/vehicle world poses (`examples/r7/registered_temporal_manifest_TEMPLATE.csv`); the
+  RADIal ready-to-use release does not provide them. It is not a closed-loop driving test.
 
 ## Checkpoints, outputs and interpretation
 

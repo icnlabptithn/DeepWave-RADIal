@@ -42,6 +42,15 @@ remain reproducible.
 - 2 × 2 × 2 design (heading bins × blocked map × search cost) on the 300 episodes and three seeds, with replay checks against R5/R6
   (`scripts/r6_2_full_factorial.py`, `scripts/r6_2_validate_outputs.py`).
 
+## R7 — reviewer extensions
+- Paired path-length and completion analysis on the R6.2 factorial (`scripts/r7_paired_path_analysis.py`).
+- Cell-level false-occupied / false-free audit around start, goal and returned paths with R6.2 replay verification
+  (`scripts/r7_spatial_error_audit.py`).
+- Per-stage latency measurement, cached-probability and raw-FFT-to-plan modes (`scripts/r7_edge_latency.py`).
+- Registered temporal shadow re-planning (`scripts/r7_temporal_registered_replay.py`), FFT-RadNet split-ID export and gated report
+  (`scripts/r7_fft_matched_splits.py`, `scripts/r7_fft_matched_report.py`).
+- Repository: unused imports and one unused local variable removed from the R7 scripts; outputs unchanged.
+
 ## Repository clean-up
 - Removed unused imports and two unused local variables; no change to computations (verified by the test suite and by a function-test
   rerun with identical outputs).

@@ -1,0 +1,1 @@
+frame_id,sequence_id,timestamp_s,radar_x_world_m,radar_y_world_m,radar_yaw_world_rad,vehicle_x_world_m,vehicle_y_world_m,vehicle_yaw_world_rad,goal_x_world_m,goal_y_world_m
